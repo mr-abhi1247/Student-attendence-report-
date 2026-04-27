@@ -1,0 +1,43 @@
+clc;
+clear;
+close;
+
+// Input total classes
+total_classes = input("Enter total number of classes conducted: ");
+
+// Input number of students
+n = input("Enter number of students: ");
+
+// Create arrays
+names = emptystr(1,n);
+attended = zeros(1,n);
+percentage = zeros(1,n);
+
+// Input student details
+for i = 1:n
+    printf("\nStudent %d\n", i);
+
+    names(i) = input("Enter student name: ", "string");
+    attended(i) = input("Enter number of classes attended: ");
+
+    // Calculate percentage
+    percentage(i) = (attended(i) / total_classes) * 100;
+end
+
+// Display report
+disp("==========================================");
+disp("        STUDENT ATTENDANCE REPORT");
+disp("==========================================");
+
+for i = 1:n
+    printf("Name: %s | Attended: %d/%d | Attendance: %.2f%%\n", ...
+           names(i), attended(i), total_classes, percentage(i));
+end
+
+disp("==========================================");
+
+// Bar graph
+scf(1);
+bar(percentage);
+xtitle("Student Attendance Report", "Student Number", "Attendance %");
+xgrid();
